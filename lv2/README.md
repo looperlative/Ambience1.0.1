@@ -14,14 +14,14 @@ node lv2/tools/test_modgui_js.js    # test the modgui's re-seed and slot logic
 lv2/tools/benchmark.sh              # what the DSP costs
 ```
 
-The output is `lv2/build/ambience-reverb-1.1.0-aarch64.tar.gz`, whose members
+The output is `lv2/build/ambience-reverb-2.0.0-aarch64.tar.gz`, whose members
 are bundle-relative so it drops straight into the device's writable plugin
 directory:
 
 ```sh
-scp lv2/build/ambience-reverb-1.1.0-aarch64.tar.gz root@HOST:/tmp/
+scp lv2/build/ambience-reverb-2.0.0-aarch64.tar.gz root@HOST:/tmp/
 ssh root@HOST 'mkdir -p /data/mod/lv2 \
-    && tar xzf /tmp/ambience-reverb-1.1.0-aarch64.tar.gz -C /data/mod/lv2 \
+    && tar xzf /tmp/ambience-reverb-2.0.0-aarch64.tar.gz -C /data/mod/lv2 \
     && /etc/init.d/S65modhost restart && /etc/init.d/S66modui restart'
 ```
 

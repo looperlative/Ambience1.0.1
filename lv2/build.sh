@@ -56,7 +56,7 @@ FILE_TOOL="${OUT}/host/bin/aarch64-buildroot-linux-gnu-readelf"
 
 BUNDLE_NAME="AmbienceReverb.lv2"
 SO_NAME="AmbienceReverb.so"
-VERSION="1.1.0"
+VERSION="2.0.0"
 
 WORK="${HERE}/build"
 STAGE="${WORK}/stage"

@@ -30,7 +30,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 URI = "https://github.com/OTODESK4193/Ambience1.0.1"
 PRESET_NS = URI + "/presets#"
-VERSION = (1, 1)  # minorVersion, microVersion
+VERSION = (2, 0)  # minorVersion, microVersion
 
 BUNDLE = os.path.join(REPO, "lv2", "bundle")
 PORTS_H = os.path.join(REPO, "lv2", "src", "ports.h")
