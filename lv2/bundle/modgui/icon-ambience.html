@@ -289,7 +289,10 @@
     </div>
 
     <div class="ambience-slot ambience-slot-next">
-      <div class="mod-slot-button" mod-role="input-control-port" mod-port-symbol="slot_next"></div>
+      <!-- "switch", because the default widget is a knob, which waits for its
+           background image to load before it works. This has none. -->
+      <div class="mod-slot-button" mod-role="input-control-port" mod-port-symbol="slot_next"
+           mod-widget="switch"></div>
       <div class="ambience-slot-caption">NEXT</div>
     </div>
   </section>
