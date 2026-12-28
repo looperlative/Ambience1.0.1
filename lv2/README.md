@@ -14,14 +14,14 @@ node lv2/tools/test_modgui_js.js    # test the modgui's re-seed and slot logic
 lv2/tools/benchmark.sh              # what the DSP costs
 ```
 
-The output is `lv2/build/ambience-reverb-2.0.0-aarch64.tar.gz`, whose members
+The output is `lv2/build/ambience-reverb-2.2.0-aarch64.tar.gz`, whose members
 are bundle-relative so it drops straight into the device's writable plugin
 directory:
 
 ```sh
-scp lv2/build/ambience-reverb-2.0.0-aarch64.tar.gz root@HOST:/tmp/
+scp lv2/build/ambience-reverb-2.2.0-aarch64.tar.gz root@HOST:/tmp/
 ssh root@HOST 'mkdir -p /data/mod/lv2 \
-    && tar xzf /tmp/ambience-reverb-2.0.0-aarch64.tar.gz -C /data/mod/lv2 \
+    && tar xzf /tmp/ambience-reverb-2.2.0-aarch64.tar.gz -C /data/mod/lv2 \
     && /etc/init.d/S65modhost restart && /etc/init.d/S66modui restart'
 ```
 
@@ -35,7 +35,7 @@ the checkout if it is not at `~/Sources/LoopPad_Jack`.
 
 ## How the DSP gets here without JUCE
 
-`Source/DSP/*.cpp` are compiled **unmodified**. The whole JUCE surface those
+`Source/DSP/*.cpp` are compiled **unmodified** (`DelayMemory.h` has one change, see Licence). The whole JUCE surface those
 files use is six things — `jlimit`, `jmax`, `jmin`, `MathConstants::pi`,
 `Decibels::decibelsToGain`, `roundToInt` — plus `juce::String` as the type of
 the `ParamID` constants. [`src/JuceCompat.h`](src/JuceCompat.h) supplies
@@ -202,6 +202,7 @@ src/preset_table.h     the preset VALUES, so the preset button can recall one
 bundle/AmbienceReverb.ttl   the port descriptions lilv and mod-ui read
 bundle/modgui.ttl           modgui:port entries for all 41 control ports
 bundle/modgui/javascript.js the algorithm and slot-preset tables
+bundle/modgui/icon-ambience.html   the preset list of each slot
 bundle/presets.ttl          29 presets
 bundle/default-preset.ttl
 bundle/manifest.ttl
@@ -212,7 +213,7 @@ one pass over `Presets/*.ambpreset`, so what a button recalls, what the preset
 menu loads and what the knobs jump to cannot disagree.
 
 So the C++ port indices and the metadata cannot disagree — they have one
-source. Edit `tools/ports.py` (and `modgui/javascript.js.in`), never the
+source. Edit `tools/ports.py` (and the `.in` files in `bundle/modgui/`), never the
 generated files.
 
 The artwork is generated too, by `tools/make_gui_assets.py` (pycairo), and
@@ -296,4 +297,10 @@ with `top` that it is actually implicated.
 
 ## Licence
 
-AGPLv3, same as the rest of the repo.
+AGPLv3, same as the rest of the repo; the text is in [`LICENSE`](../LICENSE) and
+in the package.
+
+Ambience is by [OTODESK](https://github.com/OTODESK4193/Ambience). This LV2
+version was made in 2026 by Robert Amstadt, who added `lv2/` and changed
+`Source/DSP/DelayMemory.h` to spread its delay lines in the processor's cache.
+`src/lv2-hmi.h` is from MOD Devices, under the license at its top.

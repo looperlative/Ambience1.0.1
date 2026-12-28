@@ -53,10 +53,11 @@ OUT="${LOOPPAD_ROOT}/Buildroot/build/output"
 SYSROOT="${OUT}/staging"
 CXX="${OUT}/host/bin/aarch64-buildroot-linux-gnu-g++"
 FILE_TOOL="${OUT}/host/bin/aarch64-buildroot-linux-gnu-readelf"
+STRIP="${OUT}/host/bin/aarch64-buildroot-linux-gnu-strip"
 
 BUNDLE_NAME="AmbienceReverb.lv2"
 SO_NAME="AmbienceReverb.so"
-VERSION="2.0.0"
+VERSION="2.2.0"
 
 WORK="${HERE}/build"
 STAGE="${WORK}/stage"
@@ -111,10 +112,11 @@ cp "${HERE}/bundle/manifest.ttl" \
    "${HERE}/bundle/default-preset.ttl" \
    "${BUNDLE}/"
 
+cp "${REPO}/LICENSE" "${BUNDLE}/LICENSE"
 cp -r "${HERE}/bundle/modgui" "${BUNDLE}/modgui"
-# javascript.js.in is the template the generator consumes; the device only
-# needs the generated javascript.js.
-rm -f "${BUNDLE}/modgui/javascript.js.in"
+# The .in files are templates the generator consumes; the device only needs
+# what it makes from them.
+rm -f "${BUNDLE}"/modgui/*.in
 
 # --- compile ---------------------------------------------------------------
 # Source/DSP/*.cpp are compiled UNMODIFIED. lv2/src/JuceHeader.h stands in for
@@ -204,6 +206,8 @@ if ! "${CXX}" --sysroot="${SYSROOT}" -shared -Wl,--no-undefined "${OBJECTS[@]}" 
     cat "${LOG}" >&2
     die "link failed (see ${LOG})"
 fi
+# Symbols are only wanted for profiling.
+[ "${DEBUG_INFO}" -eq 1 ] || "${STRIP}" --strip-unneeded "${BUNDLE}/${SO_NAME}"
 echo "  ${SO_NAME}  $(du -h "${BUNDLE}/${SO_NAME}" | cut -f1)  (DSP -ffast-math, wrapper -O3)"
 
 # --- sanity gate -----------------------------------------------------------
@@ -244,6 +248,7 @@ fi
 # Members are bundle-relative so the tar drops straight into place with
 #     tar xzf ambience-reverb-*.tar.gz -C /data/mod/lv2
 # which is the same shape as LoopPad_Jack's own deploy step.
+rm -f "${WORK}"/ambience-reverb-*-aarch64.tar.gz
 tar czf "${TARBALL}" -C "${STAGE}/lv2" "${BUNDLE_NAME}"
 echo
 echo "Packaged ${TARBALL}  ($(du -h "${TARBALL}" | cut -f1))"

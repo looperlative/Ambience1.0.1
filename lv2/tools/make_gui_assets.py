@@ -63,10 +63,10 @@ ARC_TRACK = (0x3A, 0x3A, 0x3A)
 # screenshot has to show the same four. Fully saturated because the pad
 # quantises each channel to three levels - see kSlotLed[] for the details.
 SLOT_LEDS = [
-    (0x00, 0xFF, 0x00),
     (0x00, 0x00, 0xFF),
     (0xFF, 0xFF, 0x00),
-    (0xFF, 0x00, 0x00),
+    (0xFF, 0x00, 0xFF),
+    (0x00, 0xFF, 0xFF),
 ]
 
 FRAMES = 65
@@ -276,7 +276,7 @@ def make_screenshot(path, thumb_path):
     # active one is lit, which here is slot 1. Widths and the 12px gap match
     # .slot-row in stylesheet-ambience.css.
     slot_defaults = [p["default"] for p in P.SLOT_PRESET_PORTS]
-    SLOT_W, NEXT_W, GAP, ROW_Y, ROW_H = 104, 54, 12, 428, 22
+    SLOT_W, NEXT_W, GAP, ROW_Y, ROW_H = 104, 54, 12, 420, 22
     row_x = (PEDAL_W - (P.NUM_SLOTS * SLOT_W + NEXT_W + P.NUM_SLOTS * GAP)) / 2.0
 
     for i in range(P.NUM_SLOTS):

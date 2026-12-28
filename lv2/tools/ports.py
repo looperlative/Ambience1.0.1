@@ -171,6 +171,43 @@ OUTPUT_PORTS = [
 
 BY_SYM = {p["sym"]: p for p in CONTROL_PORTS}
 
+# What each control does, in the player's words. Shown in the web page's
+# settings screen and in the Pedal Collection. No double quotes: these go into
+# Turtle as they are.
+COMMENTS = {
+    "algorithm": "The kind of space. Picking one on the web page also sets several other controls to suit it.",
+    "predelay": "Time before the reverb starts.",
+    "roomsize": "Size of the space.",
+    "decaytime": "How long the reverb takes to die away.",
+    "hfdamping": "Makes the high frequencies die away faster, for a darker tail.",
+    "lfabsorption": "Makes the low frequencies die away faster, for a leaner tail.",
+    "diffusion": "How dense and smooth the reverb is.",
+    "modamount": "How much the tail moves.",
+    "modrate": "How fast the tail moves.",
+    "stereowidth": "Width of the reverb, from narrow to wide.",
+    "erlevel": "Level of the early reflections, the first echoes off the walls.",
+    "saturation": "Adds warmth and grit to the reverb tail.",
+    "sattype": "Character of the saturation.",
+    "wetlevel": "Level of the reverb.",
+    "drylevel": "Level of the direct sound.",
+    "duckamount": "The most the reverb is turned down while you play. 0 is off.",
+    "duckattack": "How quickly the reverb is turned down.",
+    "duckrelease": "How quickly the reverb comes back.",
+    "duckthresh": "How loud you must play before the reverb is turned down.",
+    "ersolo": "Mutes the tail, leaving only the early reflections.",
+    "promode": "Has no effect on the sound. It is here so that presets made for the desktop plugin load.",
+    "tiltlow": "Decay time of the lows, as a multiple.",
+    "tiltmid": "Decay time of the mids, as a multiple.",
+    "tilthigh": "Decay time of the highs, as a multiple.",
+    "locut": "Removes lows below this frequency from the reverb.",
+    "hicut": "Removes highs above this frequency from the reverb.",
+    "slot_next": "Recalls the next slot that has a preset. Assign it to a footswitch.",
+}
+COMMENTS.update(("rtband%d" % n, "Decay time around this frequency, as a multiple.")
+                for n in range(10))
+COMMENTS.update(("slot%d_preset" % n, "Preset for slot %d. Next Preset skips a slot set to (None)." % n)
+                for n in range(1, NUM_SLOTS + 1))
+
 # Ports the pedal face shows. Everything else still exists and still works via
 # presets, MIDI/CV assignment and the host's generic control list - it just is
 # not painted on the pedal. 36 knobs on a pedal-sized icon is not a UI.

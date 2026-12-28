@@ -19,6 +19,7 @@ Sources of truth:
 Run from the repo root:  python3 lv2/tools/gen_bundle.py
 """
 
+import html
 import os
 import re
 import sys
@@ -30,7 +31,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 URI = "https://github.com/OTODESK4193/Ambience1.0.1"
 PRESET_NS = URI + "/presets#"
-VERSION = (2, 0)  # minorVersion, microVersion
+VERSION = (2, 2)  # minorVersion, microVersion
 
 BUNDLE = os.path.join(REPO, "lv2", "bundle")
 PORTS_H = os.path.join(REPO, "lv2", "src", "ports.h")
@@ -172,12 +173,7 @@ def gen_plugin_ttl():
     # pedalboard saved after a recall would store the stale knob values and
     # reload the wrong sound.
     lv2:extensionData state:interface ;
-    rdfs:comment \"\"\"16-channel Feedback Delay Network algorithmic reverb.
-
-FWHT feedback matrix with coprime prime-number delay allocation, seven
-algorithms (Room, Hall, Plate, Spring, Goldfoil), per-channel 10-band
-Valimaki-Liski cascade GEQ absorption for frequency-dependent RT60,
-ISM early reflections, ADAA saturation, ducking and a brick-wall limiter.\"\"\" ;
+    rdfs:comment \"\"\"A stereo reverb with seven spaces: two rooms, two halls, a plate, a spring and a gold foil. It comes with 29 presets. Decay can be set separately for ten frequency bands, and the reverb can duck out of the way while you play. Assign Next Preset to a footswitch to step through up to four presets of your choice; on a LoopPad the button shows a colour for each. This is OTODESK's Ambience, adapted for the LoopPad by Robert Amstadt.\"\"\" ;
 """ % (URI, VERSION[0], VERSION[1])]
 
     port_blocks = []
@@ -197,6 +193,8 @@ ISM early reflections, ADAA saturation, ducking and a brick-wall limiter.\"\"\" 
                  "        lv2:index %d ;" % idx,
                  '        lv2:symbol "%s" ;' % p["sym"],
                  '        lv2:name "%s" ;' % p["name"]]
+        if p["sym"] in P.COMMENTS:
+            lines.append('        rdfs:comment "%s" ;' % P.COMMENTS[p["sym"]])
 
         props = []
         if p["kind"] in ("enum", "slot_preset"):
@@ -377,6 +375,28 @@ def gen_javascript(presets):
         template = template.replace(marker, replacement)
 
     write(os.path.join(BUNDLE, "modgui", "javascript.js"), template)
+
+
+# ---------------------------------------------------------------------------
+# modgui/icon-ambience.html
+# ---------------------------------------------------------------------------
+def gen_icon(presets):
+    """Fill in the preset lists of the four slots.
+
+    mod-ui's custom-select shows the text of the selected option, so without
+    the options a slot is blank and cannot be changed on the pedal.
+    """
+    src = os.path.join(BUNDLE, "modgui", "icon-ambience.html.in")
+    marker = "          <!-- [PRESET_OPTIONS] -->"
+    template = open(src, encoding="utf-8").read()
+    if template.count(marker) != P.NUM_SLOTS:
+        raise ValueError("icon-ambience.html.in needs one %s per slot" % marker.strip())
+    labels = ["(None)"] + [label for label, _values in presets]
+    options = "\n".join(
+        '          <div mod-role="enumeration-option" mod-port-value="%d">%s</div>'
+        % (v, html.escape(label)) for v, label in enumerate(labels))
+    write(os.path.join(BUNDLE, "modgui", "icon-ambience.html"),
+          template.replace(marker, options))
 
 
 # ---------------------------------------------------------------------------
@@ -670,6 +690,7 @@ def main():
     gen_plugin_ttl()
     gen_modgui_ttl()
     gen_javascript(presets)
+    gen_icon(presets)
     gen_presets(presets)
     gen_manifest(presets)
     print("\n%d control ports (%d sound + %d slot machinery), %d output, "
