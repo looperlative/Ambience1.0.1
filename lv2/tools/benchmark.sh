@@ -32,7 +32,7 @@ INCLUDES=(-I"${REPO}/Source" -I"${REPO}/Source/DSP" -I"${LV2DIR}/src")
 mkdir -p "${WORK}"
 
 if [ "${1:-}" = "--target" ]; then
-    LOOPPAD_ROOT="${LOOPPAD_ROOT:-${HOME}/Sources/LoopPad_Jack}"
+    LOOPPAD_ROOT="${LOOPPAD_ROOT:-${HOME}/Sources/LoopPad_Unified}"
     OUT="${LOOPPAD_ROOT}/Buildroot/build/output"
     SYSROOT="${OUT}/staging"
     CXX="${OUT}/host/bin/aarch64-buildroot-linux-gnu-g++"

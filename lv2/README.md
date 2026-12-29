@@ -29,9 +29,9 @@ Restart **mod-host before mod-ui**: `S66modui` refuses to start while mod-host
 is down, and each builds its lilv world once at process start, so neither sees
 a new bundle without a restart.
 
-**Nothing in the LoopPad_Jack tree is modified.** It is read for the
+**Nothing in the LoopPad_Unified tree is modified.** It is read for the
 cross-compiler, the sysroot and the LV2 headers only. Point `LOOPPAD_ROOT` at
-the checkout if it is not at `~/Sources/LoopPad_Jack`.
+the checkout if it is not at `~/Sources/LoopPad_Unified`.
 
 ## How the DSP gets here without JUCE
 
